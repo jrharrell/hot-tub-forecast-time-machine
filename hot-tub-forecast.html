@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1138" />
+<title>The Hot Tub Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --cosmos-deep: #0a1138;
+    --cosmos-mid: #1a1858;
+    --cosmos-violet: #2a1d56;
+    --cosmos-rose: #3b1a4a;
+    --gold: #d4a84a;
+    --gold-bright: #f3c969;
+    --gold-dim: #9a7a30;
+    --crimson: #8b2e2a;
+    --emerald: #2d5240;
+    --parchment: #ede2c4;
+    --parchment-dim: #c9b98e;
+    --parchment-faint: #8b7d56;
+    --star: #f6e8c0;
+    --line: rgba(212, 168, 74, 0.32);
+    --line-strong: rgba(212, 168, 74, 0.55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    color: var(--parchment);
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 18% 12%, rgba(140, 110, 220, 0.32), transparent 55%),
+      radial-gradient(ellipse at 82% 78%, rgba(220, 160, 90, 0.16), transparent 50%),
+      radial-gradient(ellipse at 55% 42%, rgba(80, 110, 200, 0.22), transparent 60%),
+      linear-gradient(165deg, #0a1138 0%, #1a1858 45%, #2a1d56 80%, #3b1a4a 100%);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    padding: 24px 16px 80px;
+  }
+
+  /* ---------- star field ---------- */
+  body::before {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, #fff8d8 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 28% 72%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(1px 1px at 47% 33%, #ffffff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 65% 14%, #fff8d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 80% 60%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(1px 1px at 92% 25%, #fff 50%, transparent 51%),
+      radial-gradient(1.4px 1.4px at 7% 85%, #ffe1a0 50%, transparent 51%),
+      radial-gradient(1px 1px at 35% 92%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 80%, #fff8d8 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 73% 45%, #ffffff 50%, transparent 51%),
+      radial-gradient(1px 1px at 22% 50%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 8%, #ffe9b0 50%, transparent 51%),
+      radial-gradient(1.3px 1.3px at 4% 35%, #fff8d8 50%, transparent 51%),
+      radial-gradient(1px 1px at 50% 65%, #fff 50%, transparent 51%);
+    opacity: 0.85;
+  }
+  body::after {
+    content: "";
+    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(circle at 90% 15%, rgba(250, 210, 130, 0.55) 0%, rgba(250, 210, 130, 0.12) 8%, transparent 14%),
+      radial-gradient(circle at 8% 78%, rgba(180, 160, 240, 0.4) 0%, rgba(180, 160, 240, 0.08) 6%, transparent 12%);
+    filter: blur(0.5px);
+  }
+
+  main { position: relative; z-index: 1; max-width: 940px; margin: 0 auto; }
+
+  /* ---------- masthead ---------- */
+  .masthead { text-align: center; margin: 6px 0 28px; }
+  .masthead .eyebrow {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.32em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 6px;
+  }
+  .masthead h1 {
+    font-family: "Cinzel", "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: clamp(28px, 5.2vw, 46px);
+    line-height: 1.1;
+    color: var(--gold-bright);
+    margin: 0 0 8px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.45);
+  }
+  .masthead .subtitle {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: clamp(15px, 2.4vw, 18px);
+    color: var(--parchment-dim);
+    margin: 0;
+  }
+  .ornament {
+    display: flex; align-items: center; justify-content: center;
+    gap: 12px; margin: 14px auto 0; max-width: 280px;
+    color: var(--gold);
+  }
+  .ornament .rule { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent); }
+  .ornament .star { font-family: "Cinzel", serif; }
+
+  /* ---------- card base ---------- */
+  .card {
+    position: relative;
+    background:
+      linear-gradient(180deg, rgba(20, 22, 70, 0.72), rgba(35, 22, 65, 0.78));
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 22px 22px 24px;
+    margin: 16px 0;
+    box-shadow:
+      inset 0 0 0 1px rgba(0,0,0,0.3),
+      0 14px 36px rgba(0,0,0,0.45);
+    backdrop-filter: blur(2px);
+  }
+  .card::before, .card::after {
+    content: ""; position: absolute; width: 16px; height: 16px;
+    border: 1px solid var(--gold); opacity: 0.7;
+  }
+  .card::before { top: 5px; left: 5px; border-right: none; border-bottom: none; }
+  .card::after { bottom: 5px; right: 5px; border-left: none; border-top: none; }
+
+  .card-title {
+    font-family: "Cinzel", serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+
+  /* ---------- location bar ---------- */
+  .location-bar {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(10, 12, 40, 0.55);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .location-bar .loc-label {
+    font-family: "Cinzel", serif;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-right: 4px;
+  }
+  .location-bar .loc-display {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--parchment);
+    flex: 1; min-width: 0;
+  }
+  .location-bar input[type="text"] {
+    flex: 1 1 200px;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid var(--line);
+    color: var(--parchment);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px;
+    padding: 7px 11px;
+    border-radius: 3px;
+    min-width: 0;
+  }
+  .location-bar input[type="text"]:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212,168,74,0.15);
+  }
+  .btn {
+    background: rgba(212, 168, 74, 0.12);
+    border: 1px solid var(--line-strong);
+    color: var(--gold-bright);
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: rgba(212, 168, 74, 0.22); color: var(--star); }
+  .btn:active { transform: scale(0.98); }
+  .btn-link {
+    background: transparent; border: none; padding: 4px 6px;
+    color: var(--gold); cursor: pointer;
+    font-family: "Cormorant Garamond", serif; font-style: italic; font-size: 14px;
+  }
+  .btn-link:hover { color: var(--gold-bright); text-decoration: underline; }
+
+  /* ---------- hero score ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .hero { grid-template-columns: 220px 1fr; gap: 28px; }
+  }
+  .score-display { text-align: center; }
+  .score-display .window-name {
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin: 0 0 4px;
+  }
+  .score-display .score-num {
+    font-family: "Cinzel", serif;
+    font-weight: 600;
+    font-size: clamp(72px, 14vw, 112px);
+    color: var(--gold-bright);
+    line-height: 0.95;
+    margin: 0;
+    letter-spacing: 0.02em;
+    text-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  }
+  .score-display .score-of {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--parchment-faint);
+    margin: 0;
+  }
+  .score-display .score-tier {
+    font-family: "Cinzel", serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--parchment);
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .score-blurb {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--parchment);
+  }
+  .score-blurb .lead {
+    font-style: italic;
+    color: var(--gold-bright);
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+  .score-blurb p { margin: 0 0 8px; }
+
+  /* ---------- window strip ---------- */
+  .windows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .window {
+    background: rgba(10, 12, 40, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 12px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .window:hover { background: rgba(212, 168, 74, 0.1); border-color: var(--line-strong); }
+  .window.active {
+    background: rgba(212, 168, 74, 0.18);
+    border-color: var(--gold);
+  }
+  .window .w-name {
+    font-family: "Cinzel", serif; font-size: 10px;
+    letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase;
+  }
+  .window .w-time {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 12px; color: var(--parchment-faint);
+    margin-bottom: 4px;
+  }
+  .window .w-score {
+    font-family: "Cinzel", serif; font-weight: 600;
+    font-size: 28px; color: var(--gold-bright);
+    line-height: 1; letter-spacing: 0.02em;
+  }
+
+  /* ---------- moon + beer ---------- */
+  .moon-beer { display: grid; gap: 18px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .moon-beer { grid-template-columns: 1fr 1fr; }
+  }
+  .moon-block { display: flex; align-items: center; gap: 18px; }
+  .moon-svg { width: 88px; height: 88px; flex-shrink: 0; }
+  .moon-info .phase-name {
+    font-family: "Cinzel", serif; font-weight: 600;
+    font-size: 18px; color: var(--gold-bright);
+    line-height: 1.1; margin: 0 0 6px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .moon-info .phase-meta {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 14px; color: var(--parchment-dim);
+    margin: 0;
+  }
+  .moon-info .phase-illum {
+    font-family: "Cinzel", serif; font-size: 10px;
+    letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase; margin-top: 8px;
+  }
+  .beer-style {
+    font-family: "Cinzel", serif; font-weight: 600;
+    font-size: 18px; color: var(--gold-bright);
+    margin: 0 0 6px; line-height: 1.1;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .beer-blurb {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 16px; line-height: 1.5;
+    color: var(--parchment); font-style: italic;
+    margin: 6px 0;
+  }
+  .beer-examples {
+    font-family: "Cormorant Garamond", serif; font-size: 14px;
+    color: var(--parchment-dim);
+    border-top: 1px solid var(--line);
+    padding-top: 8px; margin-top: 10px;
+  }
+  .beer-examples .ex-label {
+    font-family: "Cinzel", serif; font-size: 10px;
+    letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+
+  /* ---------- 5-day outlook ---------- */
+  .outlook {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .outlook .day {
+    background: rgba(10, 12, 40, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 12px 6px;
+    text-align: center;
+  }
+  .outlook .day .dow {
+    font-family: "Cinzel", serif; font-size: 10px;
+    letter-spacing: 0.16em; color: var(--gold);
+    text-transform: uppercase;
+  }
+  .outlook .day .dnum {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 12px; color: var(--parchment-faint);
+    margin-bottom: 6px;
+  }
+  .outlook .day .dscore {
+    font-family: "Cinzel", serif; font-weight: 600;
+    font-size: 26px; color: var(--gold-bright);
+    line-height: 1; letter-spacing: 0.02em;
+  }
+  .outlook .day .dphase {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 11px; color: var(--parchment-dim);
+    margin-top: 4px;
+  }
+
+  /* ---------- horoscope ---------- */
+  .horoscope-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
+  select#sign-select {
+    background: rgba(0,0,0,0.4);
+    color: var(--parchment);
+    border: 1px solid var(--line-strong);
+    font-family: "Cormorant Garamond", serif; font-size: 16px;
+    padding: 7px 11px; border-radius: 3px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position: calc(100% - 16px) center, calc(100% - 11px) center;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
+    padding-right: 30px;
+  }
+  select#sign-select:focus { outline: none; border-color: var(--gold); }
+  .sign-glyph {
+    font-family: "Cormorant Garamond", serif; font-size: 38px;
+    color: var(--gold-bright); line-height: 1;
+  }
+  .sign-info {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 14px; color: var(--parchment-dim);
+  }
+  .sign-info .name {
+    font-family: "Cinzel", serif; font-style: normal; font-weight: 600;
+    font-size: 18px; color: var(--gold-bright); display: block; line-height: 1.1;
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px;
+  }
+  .horoscope-body { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) {
+    .horoscope-body { grid-template-columns: 1fr 1fr; }
+  }
+  .horoscope-section h4 {
+    font-family: "Cinzel", serif; font-size: 11px;
+    letter-spacing: 0.22em; color: var(--gold);
+    text-transform: uppercase; margin: 0 0 6px; font-weight: 600;
+  }
+  .horoscope-section p {
+    font-family: "Cormorant Garamond", serif; font-size: 16px;
+    line-height: 1.55; color: var(--parchment); margin: 0;
+  }
+  .transit-list { list-style: none; padding: 0; margin: 0; }
+  .transit-list li {
+    font-family: "Cormorant Garamond", serif; font-size: 15px;
+    line-height: 1.45; color: var(--parchment);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(212,168,74,0.15);
+  }
+  .transit-list li:last-child { border-bottom: none; }
+  .transit-list li strong {
+    font-family: "Cormorant Garamond", serif; font-weight: 600;
+    color: var(--gold-bright); display: block;
+    font-size: 14px; letter-spacing: 0.04em;
+  }
+
+  /* ---------- footer ---------- */
+  footer {
+    text-align: center; margin-top: 28px;
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 13px; color: var(--parchment-faint);
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { color: var(--gold-bright); text-decoration: underline; }
+
+  /* ---------- loading & error ---------- */
+  .status {
+    text-align: center; padding: 30px 20px;
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    color: var(--parchment-dim); font-size: 17px;
+  }
+  .status.error { color: var(--crimson); }
+
+  /* tonight detail mini */
+  .conditions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .cond {
+    text-align: center;
+  }
+  .cond .c-label {
+    font-family: "Cinzel", serif; font-size: 9px;
+    letter-spacing: 0.2em; color: var(--gold);
+    text-transform: uppercase;
+  }
+  .cond .c-value {
+    font-family: "Cormorant Garamond", serif; font-size: 18px;
+    color: var(--parchment);
+  }
+  .cond .c-sub {
+    font-family: "Cormorant Garamond", serif; font-style: italic;
+    font-size: 12px; color: var(--parchment-faint);
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="masthead">
+    <p class="eyebrow">an evening forecast</p>
+    <h1>The Hot Tub Forecast</h1>
+    <p class="subtitle">weather, moon, beer, and the heavens above &mdash; for the soak ahead</p>
+    <div class="ornament">
+      <span class="rule"></span><span class="star">&#10038;</span><span class="rule"></span>
+    </div>
+  </header>
+
+  <!-- LOCATION -->
+  <div class="location-bar">
+    <span class="loc-label">Location</span>
+    <span id="loc-display" class="loc-display">&hellip;</span>
+    <input type="text" id="loc-input" placeholder="city or zip" aria-label="Search location" style="display:none" />
+    <button class="btn" id="btn-edit-loc" type="button">Change</button>
+    <button class="btn" id="btn-geo" type="button">Use my location</button>
+  </div>
+
+  <!-- MAIN FORECAST CARD -->
+  <section class="card" id="forecast-card">
+    <p class="card-title">Tonight&rsquo;s soak</p>
+    <div id="forecast-content">
+      <div class="status">Consulting the heavens&hellip;</div>
+    </div>
+  </section>
+
+  <!-- MOON & BEER -->
+  <section class="card">
+    <p class="card-title">The moon &amp; what to drink</p>
+    <div class="moon-beer">
+      <div class="moon-block">
+        <svg class="moon-svg" id="moon-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+        <div class="moon-info">
+          <h3 class="phase-name" id="phase-name">&hellip;</h3>
+          <p class="phase-meta" id="phase-meta">&nbsp;</p>
+          <p class="phase-illum" id="phase-illum">&nbsp;</p>
+        </div>
+      </div>
+      <div class="beer-block">
+        <h3 class="beer-style" id="beer-style">&hellip;</h3>
+        <p class="beer-blurb" id="beer-blurb">&nbsp;</p>
+        <div class="beer-examples" id="beer-examples"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-DAY OUTLOOK -->
+  <section class="card">
+    <p class="card-title">The week ahead &mdash; prime evening (7-10 PM)</p>
+    <div class="outlook" id="outlook">
+      <div class="status">&hellip;</div>
+    </div>
+  </section>
+
+  <!-- HOROSCOPE -->
+  <section class="card">
+    <p class="card-title">Your stars tonight</p>
+    <div class="horoscope-head">
+      <span class="sign-glyph" id="sign-glyph">&#9800;</span>
+      <div class="sign-info">
+        <span class="name" id="sign-name">Aries</span>
+        <span id="sign-meta">Fire &middot; Cardinal &middot; ruled by Mars</span>
+      </div>
+      <div style="flex:1"></div>
+      <select id="sign-select" aria-label="Choose your sign">
+        <!-- populated by JS -->
+      </select>
+    </div>
+    <div class="horoscope-body">
+      <div class="horoscope-section">
+        <h4>Today</h4>
+        <p id="horo-daily">&hellip;</p>
+      </div>
+      <div class="horoscope-section">
+        <h4>The week ahead</h4>
+        <p id="horo-weekly">&hellip;</p>
+      </div>
+      <div class="horoscope-section" style="grid-column: 1 / -1;">
+        <h4>Active transits</h4>
+        <ul class="transit-list" id="horo-transits"></ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>weather data via <a href="https://open-meteo.com" target="_blank" rel="noopener">open-meteo</a> &middot; moon computed locally &middot; horoscopes for May 2026 &middot; brewed for the patient soaker</p>
+  </footer>
+
+</main>
+
+<script>
+//==================================================
+// THE HOT TUB FORECAST
+// Self-contained. No build step. No API keys.
+//==================================================
+
+(() => {
+  'use strict';
+
+  //--------------------------------------------------
+  // CONSTANTS
+  //--------------------------------------------------
+  const STORAGE_KEY_LOC = 'htf.location.v1';
+  const STORAGE_KEY_SIGN = 'htf.sign.v1';
+  const DEFAULT_LOCATION = {
+    name: 'Denver, CO',
+    latitude: 39.7392,
+    longitude: -104.9903,
+    timezone: 'America/Denver'
+  };
+
+  // Time windows (local hours)
+  const WINDOWS = [
+    { id: 'early', label: 'Early',  time: '5-8 PM',  start: 17, end: 20 },
+    { id: 'prime', label: 'Prime',  time: '7-10 PM', start: 19, end: 22 },
+    { id: 'late',  label: 'Late',   time: '9 PM-12 AM', start: 21, end: 24 }
+  ];
+
+  //--------------------------------------------------
+  // MOON PHASE
+  //--------------------------------------------------
+  // Reference new moon: 2000-01-06 18:14 UTC
+  const SYNODIC = 29.530588853;
+  const MOON_REF = Date.UTC(2000, 0, 6, 18, 14, 0);
+
+  function moonPhase(date) {
+    const days = (date.getTime() - MOON_REF) / 86400000;
+    const phase = ((days % SYNODIC) + SYNODIC) % SYNODIC / SYNODIC;
+    return phase; // 0..1, 0/1=new, 0.5=full
+  }
+  function moonIllumination(phase) {
+    // simple cosine model: 0% at new, 100% at full
+    return Math.round((1 - Math.cos(phase * 2 * Math.PI)) / 2 * 100);
+  }
+  function moonPhaseName(phase) {
+    if (phase < 0.027 || phase > 0.973) return 'New Moon';
+    if (phase < 0.223) return 'Waxing Crescent';
+    if (phase < 0.277) return 'First Quarter';
+    if (phase < 0.473) return 'Waxing Gibbous';
+    if (phase < 0.527) return 'Full Moon';
+    if (phase < 0.723) return 'Waning Gibbous';
+    if (phase < 0.777) return 'Last Quarter';
+    return 'Waning Crescent';
+  }
+
+  function drawMoon(svgEl, phase) {
+    // Draw waxing/waning moon
+    const cx = 50, cy = 50, r = 38;
+    const illum = (1 - Math.cos(phase * 2 * Math.PI)) / 2; // 0..1
+    const waxing = phase <= 0.5;
+    // terminator x offset: from -r (new) to 0 (full) to +r (back to new on the other side)
+    // we approximate the lit portion with an ellipse
+    let html = '';
+    // sky disc
+    html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#1a1448" stroke="rgba(212,168,74,0.4)" stroke-width="1"/>`;
+    // dark side base
+    html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0a0d2a"/>`;
+    // lit region
+    if (illum > 0.99) {
+      html += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f3c969"/>`;
+    } else if (illum > 0.01) {
+      // build path: half disc (right or left depending on waxing/waning) + ellipse terminator
+      const rx = r * Math.abs(1 - 2 * illum); // ellipse x-radius: r at new/full transitions
+      // direction of bulge:
+      // - waxing < 0.25 (crescent right): visible is right edge; ellipse lies on right of center, sweep through right.
+      // Easier: draw two arcs — outer half-circle (right or left) plus terminator ellipse arc.
+      const halfSide = waxing ? 1 : -1; // 1 = right half lit, -1 = left half lit
+      const sx = cx, sy1 = cy - r, sy2 = cy + r;
+      const outerX = cx + halfSide * 0; // path origin
+      // outer half-circle from top to bottom on the lit side:
+      const outerArcSweep = waxing ? 1 : 0; // sweep flag
+      // terminator: ellipse arc from bottom back to top
+      // when illum < 0.5: terminator bulges AWAY from lit side (crescent), use sweep opposite
+      // when illum > 0.5: terminator bulges TOWARD lit side (gibbous), same direction as outer arc
+      const termSweep = (illum < 0.5)
+        ? (waxing ? 1 : 0)   // crescent: bulge away => same as outer? Actually need opposite arc
+        : (waxing ? 0 : 1);  // gibbous: terminator concave to dark side
+      // Simpler: build path = outer arc (lit side) + terminator ellipse arc back
+      // Outer arc: from top to bottom on lit side
+      // Terminator: from bottom to top, ellipse with rx=rx, ry=r
+      const termSweepFlag = (illum < 0.5)
+        ? (waxing ? 0 : 1)
+        : (waxing ? 1 : 0);
+      const path = [
+        `M ${cx} ${cy - r}`,
+        `A ${r} ${r} 0 0 ${outerArcSweep} ${cx} ${cy + r}`,
+        `A ${rx} ${r} 0 0 ${termSweepFlag} ${cx} ${cy - r}`,
+        'Z'
+      ].join(' ');
+      html += `<path d="${path}" fill="#f3c969"/>`;
+    }
+    // soft glow
+    html += `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="rgba(243,201,105,0.18)" stroke-width="6"/>`;
+    svgEl.innerHTML = html;
+  }
+
+  //--------------------------------------------------
+  // BEER PAIRINGS BY MOON PHASE
+  //--------------------------------------------------
+  const BEER = {
+    'New Moon': {
+      style: 'Imperial Stout',
+      blurb: 'Dark to match the dark sky. Roasted, full-bodied, contemplative — a beer that earns its silence.',
+      examples: ['Founders Breakfast Stout', 'North Coast Old Rasputin', 'Bell’s Expedition Stout']
+    },
+    'Waxing Crescent': {
+      style: 'Robust Porter',
+      blurb: 'Still mostly dark, but the sliver of light suggests something is rising. Smooth, chocolatey, patient.',
+      examples: ['Deschutes Black Butte Porter', 'Founders Porter', 'Anchor Porter']
+    },
+    'First Quarter': {
+      style: 'American Pale Ale',
+      blurb: 'Energy is gathering. Crisp, hop-forward, balanced — the moon is halfway to its peak and so are you.',
+      examples: ['Sierra Nevada Pale Ale', 'Firestone Walker Pale 31', 'Half Acre Daisy Cutter']
+    },
+    'Waxing Gibbous': {
+      style: 'West Coast IPA',
+      blurb: 'Building toward fullness. Bright, resinous, climbing — the sky is almost lit and the beer should be too.',
+      examples: ['Stone IPA', 'Russian River Blind Pig', 'Lagunitas IPA']
+    },
+    'Full Moon': {
+      style: 'German Pilsner',
+      blurb: 'Clean, bright, illuminating. Drinks like the moon looks — every detail visible, every flaw exposed.',
+      examples: ['Pilsner Urquell', 'Firestone Walker Pivo Pils', 'Victory Prima Pils']
+    },
+    'Waning Gibbous': {
+      style: 'Helles Lager',
+      blurb: 'Settling but still luminous. Soft malt, easy finish — the wind-down beer for a still-bright sky.',
+      examples: ['Weihenstephaner Original Helles', 'Hofbräu Original', 'Augustiner Helles']
+    },
+    'Last Quarter': {
+      style: 'English Brown Ale',
+      blurb: 'Reflective. Nutty, caramel, the warmth of a wood fire — the moon is half-spent and the year half-thought.',
+      examples: ['Newcastle Brown Ale', 'Brooklyn Brown Ale', 'Samuel Smith’s Nut Brown']
+    },
+    'Waning Crescent': {
+      style: 'Dry Irish Stout',
+      blurb: 'Returning to dark. Coffee, dry, restful — for the soak that is more about ending than beginning.',
+      examples: ['Guinness Draught', 'Murphy’s Irish Stout', 'Left Hand Milk Stout Nitro']
+    }
+  };
+
+  //--------------------------------------------------
+  // ZODIAC
+  //--------------------------------------------------
+  const SIGNS = [
+    { name:'Aries',       glyph:'♈', element:'Fire',  modality:'Cardinal', ruler:'Mars',
+      daily:'Restlessness sharpens into clarity tonight. The thing you have been turning over in your head wants to become a decision — let it. Body craves heat and contrast; the tub will deliver both.',
+      weekly:'A high-action week with friction baked in. Mars in Leo lights your fifth house through Friday — creative, romantic, playful, but easily overheated. Pace yourself early so you have something left for the weekend.',
+      transits:[
+        { name:'Saturn in your sign', body:'Year one of a long rebuild of how you show up. Heavier than it looks. Take it seriously without taking it personally.' },
+        { name:'Jupiter in Cancer', body:'Final month of expansion through home and roots. Plant something domestic before mid-June.' },
+        { name:'Mars in Leo', body:'Your ruler in your fifth house — boldness rewarded, but pick the right hill.' }
+      ]
+    },
+    { name:'Taurus',      glyph:'♉', element:'Earth', modality:'Fixed',    ruler:'Venus',
+      daily:'A sensory evening, which is your favorite kind. The hot water, the cold air, the beer in the right glass — take the fifteen minutes to set it up properly. The reward is bigger than the effort.',
+      weekly:'Venus moves through your sign all week, which is as good as it gets for you. Money, beauty, and food all run smoother. Don’t mistake the smoothness for permission to overspend on any of the three.',
+      transits:[
+        { name:'Uranus leaving Taurus', body:'Late innings of a long upheaval to your values and resources. The new shape is mostly settled — trust it.' },
+        { name:'Venus in Taurus', body:'Your ruler at home. Indulgence with taste, not without limit.' },
+        { name:'Saturn in Aries', body:'A quiet inner reckoning behind the scenes. Old fears are being structured into something useful.' }
+      ]
+    },
+    { name:'Gemini',      glyph:'♊', element:'Air',   modality:'Mutable',  ruler:'Mercury',
+      daily:'Mind is faster than body today. The tub is the ratio-correction — sit in it long enough that the chatter slows to the rhythm of the steam. A second beer is allowed only if the first one was finished in silence.',
+      weekly:'Mercury enters your sign mid-week and the fog lifts. Conversations get sharper, schedules get easier, writing flows. Use the clarity to finish something, not start three new things.',
+      transits:[
+        { name:'Uranus entering Gemini', body:'A seven-year electrification of how you think and speak. Early days, big stakes — watch what new ideas keep coming back.' },
+        { name:'Mercury in Taurus', body:'Slower-than-usual thought. Frustrating now, useful later — it is forcing depth.' },
+        { name:'Saturn in Aries', body:'Friend-group restructuring quietly underway. Some loose acquaintances drift off; the keepers get closer.' }
+      ]
+    },
+    { name:'Cancer',      glyph:'♋', element:'Water', modality:'Cardinal', ruler:'Moon',
+      daily:'You feel the moon directly tonight — check the phase before you commit to a mood. The tub is medicine if it is private; an obligation if shared. Choose accordingly.',
+      weekly:'Final stretch of Jupiter in your sign. Whatever you have been growing for the last twelve months wants its harvest moment in the next three weeks. Don’t let June arrive with the fruit still on the vine.',
+      transits:[
+        { name:'Jupiter in Cancer', body:'Last month of the once-in-twelve-years expansion to your sense of self. Take the win.' },
+        { name:'Mars in Leo', body:'Pressure on income and self-worth. Negotiate now, or accept what you accept.' },
+        { name:'Saturn in Aries', body:'Career reorganization at the structural level. Slower than you want; sturdier than you fear.' }
+      ]
+    },
+    { name:'Leo',         glyph:'♌', element:'Fire',  modality:'Fixed',    ruler:'Sun',
+      daily:'Mars in your sign is rocket fuel. Use the tub to land, not to plan more. The best version of tonight is one good idea written down and then forgotten until morning.',
+      weekly:'Visibility is up. Compliments arrive unsolicited; so do requests. The yes-list should be short and the no-list polite. Friday is the social peak — plan for it.',
+      transits:[
+        { name:'Mars in Leo', body:'Personal drive at maximum. Aim it.' },
+        { name:'Pluto in Aquarius', body:'Long, slow rewiring of partnerships. Old dynamics dying, new ones uncomfortably honest.' },
+        { name:'Uranus in Gemini', body:'Your friend group and ideological scene undergoing structural change. Welcome the new.' }
+      ]
+    },
+    { name:'Virgo',       glyph:'♍', element:'Earth', modality:'Mutable',  ruler:'Mercury',
+      daily:'A useful, productive day wants a useless, beautiful evening. The tub is the off-switch. Forbid yourself from running through tomorrow’s list once you are in the water.',
+      weekly:'Work rhythm is good. Mercury’s shift mid-week sharpens detail-orientation — a fine week to fix the small thing you have been ignoring. Rest is the project on Sunday.',
+      transits:[
+        { name:'Saturn in Aries', body:'A multi-year reckoning with shared resources, debt, and intimacy. Look at the numbers; have the conversations.' },
+        { name:'Jupiter in Cancer', body:'Last month of an unusually warm friend-group cycle. Say the things that need saying.' },
+        { name:'Neptune in Aries', body:'Background dissolving of old financial entanglements. Slow, but real.' }
+      ]
+    },
+    { name:'Libra',       glyph:'♎', element:'Air',   modality:'Cardinal', ruler:'Venus',
+      daily:'Aesthetic choices feel weighted today. Even the beer matters. Match the glassware to the mood, dim the porch light, and let the soak earn its evening.',
+      weekly:'Venus, your ruler, in earthy Taurus all week — deepens the senses, slows the mind, makes negotiations gentler. A good week to ask for something gracefully.',
+      transits:[
+        { name:'Pluto in Aquarius', body:'Slow transformation of creative output and what you do for play. Old fun-shapes dying; new ones forming.' },
+        { name:'Saturn in Aries', body:'Long apprenticeship in partnership. Hard but legitimizing.' },
+        { name:'Jupiter in Cancer', body:'Career visibility cycle wrapping. Cash in any goodwill before mid-June.' }
+      ]
+    },
+    { name:'Scorpio',     glyph:'♏', element:'Water', modality:'Fixed',    ruler:'Pluto/Mars',
+      daily:'Tonight wants depth more than activity. Heat, dark sky, a beer with weight — a private ritual, not a hangout. Cancel the call you were not looking forward to.',
+      weekly:'Intensity dial is up. Conversations get more honest whether you want them to or not. Best to lead them rather than be led.',
+      transits:[
+        { name:'Uranus in Gemini', body:'Continued restructuring of how you handle joint resources. Old arrangements break; better ones replace them.' },
+        { name:'Mars in Leo', body:'Career heat. Be visible, be ready, but pick the battle.' },
+        { name:'Saturn in Aries', body:'Daily-routine and health rebuild. Boring on Tuesday, transformative by autumn.' }
+      ]
+    },
+    { name:'Sagittarius', glyph:'♐', element:'Fire',  modality:'Mutable',  ruler:'Jupiter',
+      daily:'Wanderlust without permission to act on it tonight. Compromise: the tub as the smallest possible journey. Different chair, different beer, different sky.',
+      weekly:'Your ruler Jupiter’s last month in Cancer thickens emotional realities you would normally outrun. Sit with one of them this week. Not all of them.',
+      transits:[
+        { name:'Jupiter in Cancer', body:'Final month of an unusually deep cycle around shared finances and intimacy. Close one loop.' },
+        { name:'Pluto in Aquarius', body:'Ongoing, structural rewiring of how you communicate. The voice you ended last year with is not the one you’ll have next year.' },
+        { name:'Saturn in Aries', body:'Multi-year creativity practice taking on form. Discipline becoming the muse.' }
+      ]
+    },
+    { name:'Capricorn',   glyph:'♑', element:'Earth', modality:'Cardinal', ruler:'Saturn',
+      daily:'Built a long day. Earned the soak. Let the tub be the closing parenthesis to today’s sentence. Tomorrow’s starts in the morning, not now.',
+      weekly:'Steady week. Mars in Leo lights your eighth house — quietly intense around money, contracts, and trust. Read the fine print twice; sleep on the big yes.',
+      transits:[
+        { name:'Pluto leaving Capricorn', body:'You are the cohort most reshaped by the last fifteen years. The new self is already mostly here.' },
+        { name:'Saturn in Aries', body:'Your ruler restructuring home and family foundations. Practical changes have emotional consequences — honor both.' },
+        { name:'Jupiter in Cancer', body:'Final month of a partnership-expansion cycle. Have the conversation you have been postponing.' }
+      ]
+    },
+    { name:'Aquarius',    glyph:'♒', element:'Air',   modality:'Fixed',    ruler:'Saturn/Uranus',
+      daily:'You are wired today. Cool the system. The cold air over the hot water is built for your nervous system — use it. Phone in the house, not the deck.',
+      weekly:'Pluto continues its long stay in your sign. Identity work is the background music of the year. This week, one small concrete decision in service of the larger remake.',
+      transits:[
+        { name:'Pluto in Aquarius', body:'Total long-term reinvention of self. Twenty-year cycle, year three. Trust the discomfort.' },
+        { name:'Uranus in Gemini', body:'Co-ruler in Gemini lights your fifth house — sudden creative breakthroughs and unexpected fun.' },
+        { name:'Saturn in Aries', body:'Communication and learning getting structured. Finish what you start studying.' }
+      ]
+    },
+    { name:'Pisces',      glyph:'♓', element:'Water', modality:'Mutable',  ruler:'Neptune/Jupiter',
+      daily:'The boundary between you and the day is thin. Water restores it. Stay in long enough to feel the line between skin and steam come back. Then come out.',
+      weekly:'Neptune in Aries continues the long blur around money and self-worth. Practical accounting this week is not unromantic — it is liberating. Look at the numbers.',
+      transits:[
+        { name:'Neptune in Aries', body:'A 14-year dissolution and re-formation of your relationship with money and self-worth. Year two.' },
+        { name:'Saturn in Aries', body:'Discipline meeting the same territory — building real foundations under the dream. Not glamorous; very effective.' },
+        { name:'Jupiter in Cancer', body:'Final month of a creative-expansion year. Ship one thing.' }
+      ]
+    }
+  ];
+
+  //--------------------------------------------------
+  // SCORING
+  //--------------------------------------------------
+  // Score one hour of weather (0-100). Returns { score, factors }.
+  function scoreHour(h) {
+    let score = 60;
+    const factors = [];
+
+    // Wind (mph). 0-8 fine, 8-15 mild penalty, 15+ heavy.
+    const wind = h.wind ?? 0;
+    if (wind <= 8) {
+      // no penalty; small bonus for very calm
+      if (wind < 3) { score += 3; factors.push('calm'); }
+    } else if (wind <= 15) {
+      const p = (wind - 8) * 2;
+      score -= p;
+      factors.push('breezy');
+    } else {
+      score -= 14 + (wind - 15) * 3;
+      factors.push('windy');
+    }
+
+    // Snow (in/hr). Big bonus, scaled.
+    const snow = h.snow ?? 0;
+    if (snow > 0.001) {
+      score += Math.min(22, snow * 60 + 8);
+      factors.push('snowfall');
+    }
+
+    // Rain (in/hr). Heavy penalty.
+    const rain = h.rain ?? 0;
+    if (rain > 0.001) {
+      score -= Math.min(40, 12 + rain * 120);
+      factors.push('rain');
+    }
+
+    // Cloud cover (%). Partly cloudy ideal; clear is bonus too.
+    const clouds = h.clouds ?? 50;
+    if (clouds <= 10) {
+      score += 9;
+      factors.push('clear sky');
+    } else if (clouds <= 40) {
+      score += 11;
+      factors.push('mostly clear');
+    } else if (clouds <= 70) {
+      score += 7;
+      factors.push('partly cloudy');
+    } else if (clouds <= 90) {
+      score -= 2;
+      factors.push('mostly cloudy');
+    } else {
+      score -= 6;
+      factors.push('overcast');
+    }
+
+    // Humidity (%). Penalize only extreme high; small penalty very low.
+    const hum = h.humidity ?? 50;
+    if (hum > 90) score -= 8;
+    else if (hum > 80) score -= 4;
+    else if (hum < 15) score -= 3;
+
+    return { score, factors };
+  }
+
+  // Apply moon bonus to a daily aggregate score (0-100 in, 0-100 out).
+  function applyMoonBonus(score, phase) {
+    const fullness = 1 - Math.abs(phase - 0.5) * 2; // 1 at full, 0 at new
+    const newness = 1 - fullness;                   // 1 at new
+    const bonus = fullness * 14 + newness * 5;
+    return Math.min(100, Math.max(0, score + bonus));
+  }
+
+  // Aggregate a window of hours into a single score + dominant factors.
+  function scoreWindow(hours, moonPhaseToday) {
+    if (!hours.length) return { score: 0, factors: [], hours: [] };
+    let total = 0;
+    const factorCounts = {};
+    const scored = hours.map(h => {
+      const { score, factors } = scoreHour(h);
+      total += score;
+      factors.forEach(f => factorCounts[f] = (factorCounts[f] || 0) + 1);
+      return { ...h, _score: score, _factors: factors };
+    });
+    let avg = total / hours.length;
+    avg = applyMoonBonus(avg, moonPhaseToday);
+    avg = Math.round(Math.max(0, Math.min(100, avg)));
+    const sortedFactors = Object.entries(factorCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([f]) => f);
+    return { score: avg, factors: sortedFactors, hours: scored };
+  }
+
+  function tier(score) {
+    if (score >= 90) return 'Sublime';
+    if (score >= 80) return 'Excellent';
+    if (score >= 70) return 'Very Good';
+    if (score >= 60) return 'Good';
+    if (score >= 50) return 'Decent';
+    if (score >= 40) return 'Marginal';
+    if (score >= 25) return 'Skip It';
+    return 'Stay Inside';
+  }
+
+  function blurbFor(score, factors, phase, hours) {
+    // Compose a 1-3 sentence blurb based on the dominant factors.
+    const phaseName = moonPhaseName(phase);
+    const tierName = tier(score);
+    // Pull average values
+    const avg = key => hours.length ? hours.reduce((a, h) => a + (h[key] ?? 0), 0) / hours.length : 0;
+    const temp = Math.round(avg('temp'));
+    const wind = Math.round(avg('wind'));
+    const clouds = Math.round(avg('clouds'));
+    const rain = avg('rain');
+    const snow = avg('snow');
+
+    const parts = [];
+    // Lead sentence by tier
+    if (score >= 85) parts.push(`A near-perfect window for the tub.`);
+    else if (score >= 70) parts.push(`A strong evening for a soak.`);
+    else if (score >= 55) parts.push(`Workable conditions for a soak.`);
+    else if (score >= 35) parts.push(`Possible, but not the night to invite anyone over.`);
+    else parts.push(`Better to skip it tonight.`);
+
+    // Body — flavor based on dominant factors
+    const body = [];
+    if (snow > 0.001) body.push(`Snow falling onto the surface — the contrast is the whole point.`);
+    if (rain > 0.001 && snow <= 0.001) body.push(`Rain in the window will steal the magic.`);
+    if (factors.includes('clear sky')) body.push(`Sky is clear; ${phaseName.toLowerCase()} will sit overhead.`);
+    else if (factors.includes('mostly clear')) body.push(`A mostly clear sky — the ${phaseName.toLowerCase()} will be visible.`);
+    else if (factors.includes('partly cloudy')) body.push(`Partly cloudy, which suits the ${phaseName.toLowerCase()}.`);
+    else if (factors.includes('overcast')) body.push(`Overcast — no moon, no stars.`);
+    if (factors.includes('windy')) body.push(`Wind is the problem — averaging ${wind} mph in the window.`);
+    else if (factors.includes('breezy')) body.push(`A breeze (~${wind} mph) but tolerable.`);
+    else if (factors.includes('calm')) body.push(`Air is dead calm.`);
+
+    parts.push(body.join(' '));
+
+    // Closing — temp note (informational, not scored)
+    parts.push(`<span style="color:var(--parchment-faint);font-style:italic">Air ${temp}°F &middot; clouds ${clouds}% &middot; ${tierName.toLowerCase()}.</span>`);
+
+    return parts.filter(Boolean);
+  }
+
+  //--------------------------------------------------
+  // OPEN-METEO API
+  //--------------------------------------------------
+  async function geocode(query) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Could not look up that place.');
+    const data = await res.json();
+    if (!data.results || !data.results.length) throw new Error('No place found by that name.');
+    const r = data.results[0];
+    return {
+      name: `${r.name}${r.admin1 ? ', ' + r.admin1 : ''}${r.country_code ? ' (' + r.country_code + ')' : ''}`,
+      latitude: r.latitude,
+      longitude: r.longitude,
+      timezone: r.timezone || 'auto'
+    };
+  }
+
+  async function reverseGeocode(lat, lon) {
+    // BigDataCloud offers free client-side reverse geocoding (no API key).
+    try {
+      const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`;
+      const res = await fetch(url);
+      if (res.ok) {
+        const data = await res.json();
+        const city = data.city || data.locality || data.principalSubdivision;
+        const region = data.principalSubdivisionCode ? data.principalSubdivisionCode.split('-').pop() : (data.principalSubdivision || '');
+        if (city) return region && region !== city ? `${city}, ${region}` : city;
+      }
+    } catch (_) {}
+    return `${lat.toFixed(2)}, ${lon.toFixed(2)}`;
+  }
+
+  async function fetchWeather(loc) {
+    const params = new URLSearchParams({
+      latitude: loc.latitude,
+      longitude: loc.longitude,
+      hourly: 'temperature_2m,relative_humidity_2m,precipitation,rain,snowfall,cloud_cover,wind_speed_10m',
+      temperature_unit: 'fahrenheit',
+      wind_speed_unit: 'mph',
+      precipitation_unit: 'inch',
+      timezone: 'auto',
+      forecast_days: '6'
+    });
+    const url = `https://api.open-meteo.com/v1/forecast?${params.toString()}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Weather service unavailable.');
+    return await res.json();
+  }
+
+  // Convert open-meteo hourly arrays into a tidy per-hour list with parsed local time.
+  function parseHours(weather) {
+    const t = weather.hourly.time;
+    return t.map((iso, i) => ({
+      iso,
+      localHour: new Date(iso).getHours(),
+      dateStr: iso.slice(0, 10),
+      temp: weather.hourly.temperature_2m[i],
+      humidity: weather.hourly.relative_humidity_2m[i],
+      rain: weather.hourly.rain[i] || 0,
+      snow: weather.hourly.snowfall[i] || 0,
+      precip: weather.hourly.precipitation[i] || 0,
+      clouds: weather.hourly.cloud_cover[i],
+      wind: weather.hourly.wind_speed_10m[i]
+    }));
+  }
+
+  function hoursForDate(allHours, dateStr, startHr, endHr) {
+    return allHours.filter(h => h.dateStr === dateStr && h.localHour >= startHr && h.localHour < endHr);
+  }
+
+  function pickBestWindow(scoredWindows) {
+    return scoredWindows.reduce((best, w) => w.score > best.score ? w : best, scoredWindows[0]);
+  }
+
+  //--------------------------------------------------
+  // RENDER
+  //--------------------------------------------------
+  const $ = id => document.getElementById(id);
+
+  function renderForecast(loc, weather) {
+    const allHours = parseHours(weather);
+    const today = new Date();
+    const todayStr = weather.hourly.time[0].slice(0, 10);
+    const phase = moonPhase(today);
+
+    // Score the three windows for today
+    const scoredWindows = WINDOWS.map(w => {
+      const hours = hoursForDate(allHours, todayStr, w.start, w.end);
+      const result = scoreWindow(hours, phase);
+      return { ...w, ...result };
+    });
+    const best = pickBestWindow(scoredWindows);
+
+    // Build hero
+    const blurb = blurbFor(best.score, best.factors, phase, best.hours);
+    const blurbHtml = `<p class="lead">${blurb[0]}</p>` +
+                      blurb.slice(1).map(p => `<p>${p}</p>`).join('');
+
+    // Conditions strip
+    const avg = key => best.hours.length ? best.hours.reduce((a, h) => a + (h[key] ?? 0), 0) / best.hours.length : 0;
+    const conditionsHtml = `
+      <div class="conditions">
+        <div class="cond"><div class="c-label">Air</div><div class="c-value">${Math.round(avg('temp'))}°F</div></div>
+        <div class="cond"><div class="c-label">Wind</div><div class="c-value">${Math.round(avg('wind'))} <span class="c-sub">mph</span></div></div>
+        <div class="cond"><div class="c-label">Clouds</div><div class="c-value">${Math.round(avg('clouds'))}<span class="c-sub">%</span></div></div>
+        <div class="cond"><div class="c-label">Humidity</div><div class="c-value">${Math.round(avg('humidity'))}<span class="c-sub">%</span></div></div>
+        <div class="cond"><div class="c-label">Precip</div><div class="c-value">${(avg('precip')).toFixed(2)}<span class="c-sub">"/hr</span></div></div>
+      </div>
+    `;
+
+    // Window strip
+    const windowsHtml = `<div class="windows">
+      ${scoredWindows.map(w => `
+        <div class="window ${w.id === best.id ? 'active' : ''}" data-window="${w.id}">
+          <div class="w-name">${w.label}</div>
+          <div class="w-time">${w.time}</div>
+          <div class="w-score">${w.score}</div>
+        </div>
+      `).join('')}
+    </div>`;
+
+    $('forecast-content').innerHTML = `
+      <div class="hero">
+        <div class="score-display">
+          <p class="window-name">${best.label} window &middot; ${best.time}</p>
+          <p class="score-num">${best.score}</p>
+          <p class="score-of">out of 100</p>
+          <p class="score-tier">${tier(best.score)}</p>
+        </div>
+        <div class="score-blurb">${blurbHtml}</div>
+      </div>
+      ${windowsHtml}
+      ${conditionsHtml}
+    `;
+
+    // Window click handlers — re-render hero for that window
+    document.querySelectorAll('.window').forEach(el => {
+      el.addEventListener('click', () => {
+        const wid = el.dataset.window;
+        const w = scoredWindows.find(x => x.id === wid);
+        renderHero(w, phase);
+        document.querySelectorAll('.window').forEach(x => x.classList.toggle('active', x.dataset.window === wid));
+      });
+    });
+
+    // Render moon + beer
+    renderMoonBeer(phase);
+
+    // 5-day outlook (prime window)
+    renderOutlook(allHours, weather);
+  }
+
+  function renderHero(w, phase) {
+    const blurb = blurbFor(w.score, w.factors, phase, w.hours);
+    const blurbHtml = `<p class="lead">${blurb[0]}</p>` +
+                      blurb.slice(1).map(p => `<p>${p}</p>`).join('');
+    const avg = key => w.hours.length ? w.hours.reduce((a, h) => a + (h[key] ?? 0), 0) / w.hours.length : 0;
+    const heroEl = document.querySelector('.hero');
+    if (!heroEl) return;
+    heroEl.innerHTML = `
+      <div class="score-display">
+        <p class="window-name">${w.label} window &middot; ${w.time}</p>
+        <p class="score-num">${w.score}</p>
+        <p class="score-of">out of 100</p>
+        <p class="score-tier">${tier(w.score)}</p>
+      </div>
+      <div class="score-blurb">${blurbHtml}</div>
+    `;
+    const conditionsEl = document.querySelector('.conditions');
+    if (conditionsEl) {
+      conditionsEl.innerHTML = `
+        <div class="cond"><div class="c-label">Air</div><div class="c-value">${Math.round(avg('temp'))}°F</div></div>
+        <div class="cond"><div class="c-label">Wind</div><div class="c-value">${Math.round(avg('wind'))} <span class="c-sub">mph</span></div></div>
+        <div class="cond"><div class="c-label">Clouds</div><div class="c-value">${Math.round(avg('clouds'))}<span class="c-sub">%</span></div></div>
+        <div class="cond"><div class="c-label">Humidity</div><div class="c-value">${Math.round(avg('humidity'))}<span class="c-sub">%</span></div></div>
+        <div class="cond"><div class="c-label">Precip</div><div class="c-value">${(avg('precip')).toFixed(2)}<span class="c-sub">"/hr</span></div></div>
+      `;
+    }
+  }
+
+  function renderMoonBeer(phase) {
+    const name = moonPhaseName(phase);
+    const illum = moonIllumination(phase);
+    drawMoon($('moon-svg'), phase);
+    $('phase-name').textContent = name;
+    $('phase-illum').textContent = `${illum}% illuminated`;
+    // describe direction
+    const dir = phase < 0.5 ? 'waxing toward full' : phase > 0.5 ? 'waning toward dark' : 'at peak';
+    $('phase-meta').textContent = phase < 0.027 || phase > 0.973
+      ? 'darkest sky of the cycle — best for stars'
+      : phase > 0.473 && phase < 0.527 ? 'brightest sky of the cycle — moon will dominate' : dir;
+
+    const beer = BEER[name];
+    $('beer-style').textContent = beer.style;
+    $('beer-blurb').textContent = beer.blurb;
+    $('beer-examples').innerHTML = `<div class="ex-label">Try one of</div>${beer.examples.join(' &middot; ')}`;
+  }
+
+  function renderOutlook(allHours, weather) {
+    // For each of the next 5 evenings, compute the prime-window score
+    const days = [...new Set(weather.hourly.time.map(t => t.slice(0, 10)))].slice(0, 5);
+    const dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+    const html = days.map(d => {
+      const date = new Date(d + 'T12:00:00'); // noon to avoid TZ drift
+      const phase = moonPhase(date);
+      const hours = hoursForDate(allHours, d, 19, 22);
+      const { score } = scoreWindow(hours, phase);
+      const dow = dows[date.getDay()];
+      const dnum = date.getDate();
+      const phaseShort = moonPhaseName(phase).replace(' Moon','').replace('Waxing ','wax. ').replace('Waning ','wan. ').replace('Crescent','cres.').replace('Gibbous','gib.').replace('First Quarter','1st Q').replace('Last Quarter','last Q');
+      return `
+        <div class="day">
+          <div class="dow">${dow}</div>
+          <div class="dnum">${date.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</div>
+          <div class="dscore">${score}</div>
+          <div class="dphase">${phaseShort}</div>
+        </div>
+      `;
+    }).join('');
+    $('outlook').innerHTML = html;
+  }
+
+  function renderHoroscope(signName) {
+    const sign = SIGNS.find(s => s.name === signName) || SIGNS[0];
+    $('sign-glyph').textContent = sign.glyph;
+    $('sign-name').textContent = sign.name;
+    $('sign-meta').textContent = `${sign.element} · ${sign.modality} · ruled by ${sign.ruler}`;
+    $('horo-daily').textContent = sign.daily;
+    $('horo-weekly').textContent = sign.weekly;
+    $('horo-transits').innerHTML = sign.transits.map(t => `
+      <li><strong>${t.name}</strong>${t.body}</li>
+    `).join('');
+    try { localStorage.setItem(STORAGE_KEY_SIGN, sign.name); } catch (_) {}
+  }
+
+  function populateSignSelect(currentSign) {
+    const sel = $('sign-select');
+    sel.innerHTML = SIGNS.map(s =>
+      `<option value="${s.name}" ${s.name === currentSign ? 'selected' : ''}>${s.glyph} ${s.name}</option>`
+    ).join('');
+    sel.addEventListener('change', e => renderHoroscope(e.target.value));
+  }
+
+  //--------------------------------------------------
+  // LOCATION FLOW
+  //--------------------------------------------------
+  function setLocationDisplay(loc) {
+    $('loc-display').textContent = loc.name;
+  }
+
+  async function loadAndRender(loc) {
+    setLocationDisplay(loc);
+    $('forecast-content').innerHTML = '<div class="status">Reading the heavens for ' + loc.name + '&hellip;</div>';
+    $('outlook').innerHTML = '<div class="status">&hellip;</div>';
+    try {
+      const weather = await fetchWeather(loc);
+      renderForecast(loc, weather);
+      try { localStorage.setItem(STORAGE_KEY_LOC, JSON.stringify(loc)); } catch (_) {}
+    } catch (err) {
+      $('forecast-content').innerHTML = `<div class="status error">${err.message}</div>`;
+    }
+  }
+
+  function getStoredLocation() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_LOC);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return null;
+  }
+
+  function getStoredSign() {
+    try { return localStorage.getItem(STORAGE_KEY_SIGN); } catch (_) { return null; }
+  }
+
+  function bindLocationControls() {
+    const inp = $('loc-input');
+    const disp = $('loc-display');
+    const btnEdit = $('btn-edit-loc');
+    const btnGeo = $('btn-geo');
+
+    btnEdit.addEventListener('click', () => {
+      if (inp.style.display === 'none') {
+        disp.style.display = 'none';
+        inp.style.display = '';
+        inp.value = '';
+        inp.focus();
+        btnEdit.textContent = 'Cancel';
+      } else {
+        disp.style.display = '';
+        inp.style.display = 'none';
+        btnEdit.textContent = 'Change';
+      }
+    });
+
+    inp.addEventListener('keydown', async (e) => {
+      if (e.key === 'Enter' && inp.value.trim()) {
+        try {
+          const loc = await geocode(inp.value.trim());
+          inp.style.display = 'none';
+          disp.style.display = '';
+          btnEdit.textContent = 'Change';
+          await loadAndRender(loc);
+        } catch (err) {
+          $('forecast-content').innerHTML = `<div class="status error">${err.message}</div>`;
+        }
+      } else if (e.key === 'Escape') {
+        inp.style.display = 'none';
+        disp.style.display = '';
+        btnEdit.textContent = 'Change';
+      }
+    });
+
+    btnGeo.addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        alert('Geolocation not supported on this device.');
+        return;
+      }
+      btnGeo.textContent = 'Locating…';
+      navigator.geolocation.getCurrentPosition(async (pos) => {
+        const lat = pos.coords.latitude, lon = pos.coords.longitude;
+        const name = await reverseGeocode(lat, lon);
+        const loc = { name, latitude: lat, longitude: lon, timezone: 'auto' };
+        btnGeo.textContent = 'Use my location';
+        await loadAndRender(loc);
+      }, (err) => {
+        btnGeo.textContent = 'Use my location';
+        alert('Could not get your location: ' + err.message);
+      }, { timeout: 10000, maximumAge: 600000 });
+    });
+  }
+
+  //--------------------------------------------------
+  // BOOT
+  //--------------------------------------------------
+  function boot() {
+    bindLocationControls();
+    const sign = getStoredSign() || 'Aries';
+    populateSignSelect(sign);
+    renderHoroscope(sign);
+
+    const stored = getStoredLocation();
+    const loc = stored || DEFAULT_LOCATION;
+    loadAndRender(loc);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+})();
+</script>
+</body>
+</html>
